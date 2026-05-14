@@ -1,0 +1,32 @@
+---
+name: Project Summary
+description: ≤5-line narrative entries for the current `[Unreleased]` version's in-flight work. Drop entries when version tags (CHANGELOG carries them).
+type: project
+last-reviewed: {{TODAY}}
+---
+
+# Project Summary
+
+## What goes in this file
+
+**Belongs here:** ≤5-line entries describing in-flight work for the current `[Unreleased]` version (the *why*, design approach, plan-doc pointer).
+
+**Does NOT belong here (right home):**
+- Shipped feature descriptions → `CHANGELOG.md`
+- Per-session journal entries → handled by git log + `session_status.md`
+- Verbose multi-bullet ship logs — use the 5-line cap
+
+**Archival trigger:** when a new version ships (CHANGELOG `[Unreleased]` → `[X.Y.Z]`), drop entries for that version. CHANGELOG carries them forward.
+
+**Entry shape:**
+```markdown
+## YYYY-MM-DD — <one-line title>
+- Scope: <one line>
+- Decisions: link to `decisions.md` <YYYY-MM-DD entry>
+- Patterns: link to `patterns.md` if applicable
+- Plan / handoff: link to `docs/plans/<plan>.md` (or `docs/features/` if shipped)
+```
+
+---
+
+(No entries yet. First in-flight feature will be summarized here.)

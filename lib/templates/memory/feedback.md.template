@@ -1,0 +1,33 @@
+---
+name: Feedback and Corrections
+description: Corrections and preferences the user has given — apply these consistently to avoid repeating mistakes. Search before write per CONVENTIONS.md §6.
+type: feedback
+last-reviewed: {{TODAY}}
+---
+
+# Feedback and Corrections
+
+## What goes in this file
+
+**Belongs here:** User corrections + validated approaches. Each entry has rule + Why + How to apply. Most valuable when the entry changes the *order* in which Claude approaches a category of problem.
+
+**Does NOT belong here (right home):**
+- One-off session preferences → TodoWrite or session_status.md
+- Architectural decisions → `decisions.md`
+- Recurring code patterns → `patterns.md`
+- Bug root causes → `bugs_fixed.md`
+- Step-by-step procedures → `docs/process/`
+
+**Search-before-write:** before adding a new entry, grep this file for related rules. If a related rule exists: refines/narrows/broadens → edit in place with `**Refined YYYY-MM-DD:**` line. Reinforces → add `**Reinforced YYYY-MM-DD:**` to header. Contradicts → new entry, mark old `**SUPERSEDED**` and new `**Supersedes**`. Only write a fresh dated entry if nothing related exists. See CONVENTIONS.md §6.
+
+**Entry template:**
+```
+## <YYYY-MM-DD> — <Short title>
+**Rule:** [the rule itself]
+**Why:** [the deeper principle the rule encodes — generalizes across novel cases]
+**How to apply:** [trigger conditions / when this rule fires]
+```
+
+---
+
+(No entries yet. The first user correction this session will be added here.)

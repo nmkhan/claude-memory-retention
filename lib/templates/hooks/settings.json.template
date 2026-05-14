@@ -1,0 +1,40 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"$(git rev-parse --show-toplevel 2>/dev/null || echo .)\" 2>/dev/null; echo \"--- git fetch ---\"; git fetch --all --prune 2>&1 | tail -5; echo \"--- branch status ---\"; git status -sb 2>/dev/null | head -5; echo \"--- incoming from remote ---\"; git log HEAD..@{u} --oneline 2>/dev/null | head -20 || echo \"(no upstream tracked)\"; echo \"--- outgoing (local ahead of remote) ---\"; git log @{u}..HEAD --oneline 2>/dev/null | head -20 || true; echo \"--- memory drift check ---\"; SS=\".claude/memory/session_status.md\"; [ -f \"$SS\" ] && grep -qE \"^## (What shipped|Memory updates|Files touched|Commits this session)\" \"$SS\" && echo \"⚠️  session_status.md has regression sections — run /nmk-session-end Fast lane to clean before starting.\"; true'"
+          },
+          {
+            "type": "command",
+            "command": "echo '[Action required] Before responding, read .claude/memory/MEMORY.md, session_status.md, and feedback.md per CLAUDE.md MANDATORY FIRST STEP. Then ask: \"Is this still current, or are we working on something different today?\"'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'P=$(jq -r \".tool_input.file_path // empty\" 2>/dev/null); [ -z \"$P\" ] && exit 0; case \"$P\" in */.claude/memory/session_status.md) L=$(wc -l < \"$P\" 2>/dev/null || echo 0); [ \"$L\" -gt 200 ] && echo \"⚠️  session_status.md is ${L} lines. Should be forward-looking only (target ~80L). Time to REPLACE not append — see CLAUDE.md Memory file discipline.\"; grep -qE \"^## (What shipped|Memory updates|Files touched|Commits this session)\" \"$P\" && echo \"⚠️  session_status.md has a regression section. The file is forward-looking only — git has the shipped detail.\" ;; */.claude/memory/patterns.md) L=$(wc -l < \"$P\" 2>/dev/null || echo 0); [ \"$L\" -gt 800 ] && echo \"⚠️  patterns.md is ${L} lines. Re-audit for evergreen + recurring discipline; move bug-quirks to bugs_fixed.md and procedures to docs/process/.\" ;; */.claude/memory/decisions.md) L=$(wc -l < \"$P\" 2>/dev/null || echo 0); [ \"$L\" -gt 600 ] && echo \"⚠️  decisions.md is ${L} lines. Check for SUPERSEDED entries to move to archives/decisions_archive.md.\" ;; */.claude/memory/feedback.md) L=$(wc -l < \"$P\" 2>/dev/null || echo 0); [ \"$L\" -gt 500 ] && echo \"⚠️  feedback.md is ${L} lines. Consolidate related rules; mark superseded entries explicitly.\" ;; */.claude/memory/bugs_fixed.md) L=$(wc -l < \"$P\" 2>/dev/null || echo 0); [ \"$L\" -gt 1000 ] && echo \"⚠️  bugs_fixed.md is ${L} lines. Consider archiving entries from prior quarters.\" ;; esac; exit 0'"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'cd \"$(git rev-parse --show-toplevel 2>/dev/null || echo .)\" 2>/dev/null; REPO_SLUG=$(basename \"$(pwd)\" | tr -cd \"a-zA-Z0-9_-\"); STAMP_DIR=\"$HOME/.claude/state\"; mkdir -p \"$STAMP_DIR\" 2>/dev/null; STAMP_FILE=\"$STAMP_DIR/${REPO_SLUG}-stop-hook-last.txt\"; NOW=$(date +%s); LAST=$(cat \"$STAMP_FILE\" 2>/dev/null || echo 0); AGE=$((NOW - LAST)); if [ \"$AGE\" -lt 86400 ]; then exit 0; fi; CHANGED=$(git diff --name-only HEAD 2>/dev/null | grep -E \"\\.claude/memory/|CHANGELOG.md|TODO.md\" | wc -l | tr -d \" \"); if [ \"$CHANGED\" -gt 0 ]; then echo \"[Sanity check — once per day per repo] ${CHANGED} memory/changelog file(s) have uncommitted changes. If wrapping up, run /nmk-session-end (Standard lane batches all updates into ONE approval — no per-file prompts).\"; echo \"$NOW\" > \"$STAMP_FILE\"; fi; exit 0'"
+          }
+        ]
+      }
+    ]
+  }
+}

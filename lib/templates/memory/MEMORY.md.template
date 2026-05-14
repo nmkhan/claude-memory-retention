@@ -1,0 +1,22 @@
+# Project Memory Index
+
+## Memory Files
+- [session_status.md](session_status.md) — Forward-looking handover (REPLACE each session-end, don't append)
+- [feedback.md](feedback.md) — Corrections and preferences to apply consistently
+- [decisions.md](decisions.md) — Architectural decisions and the *why* behind them
+- [patterns.md](patterns.md) — Evergreen rules and patterns to apply consistently
+- [bugs_fixed.md](bugs_fixed.md) — Root causes of significant bugs (check before debugging)
+- [projectSummary.md](projectSummary.md) — ≤5-line narrative entries for current `[Unreleased]` work
+
+## Conventions
+- [CONVENTIONS.md](CONVENTIONS.md) — Ownership matrix, entry templates, archival rules, drift-detection greps
+
+## Reference Docs — docs/
+- `docs/architecture/` — core system-design references
+- `docs/process/` — reusable workflows (session-end, release, setup gotchas)
+- `docs/features/` — post-implementation records as features ship
+- `docs/plans/` — future work that hasn't been built yet
+- `docs/archived/` — superseded or completed docs (historical only)
+
+## Project Rules
+See [CLAUDE.md](../../CLAUDE.md) for all project rules, architecture standards, and Claude behavior instructions.

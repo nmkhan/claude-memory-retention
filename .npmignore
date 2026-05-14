@@ -1,0 +1,9 @@
+test/
+.github/
+*.log
+.DS_Store
+.env
+.env.local
+coverage/
+*.tgz
+.gitignore

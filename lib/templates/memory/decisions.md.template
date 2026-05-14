@@ -1,0 +1,36 @@
+---
+name: Architectural Decisions
+description: Choices made between alternatives, with the *why*. Format is "We chose X over Y because Z." Search before write per CONVENTIONS.md §6.
+type: project
+last-reviewed: {{TODAY}}
+---
+
+# Architectural Decisions
+
+## What goes in this file
+
+**Belongs here:** A choice that was made between alternatives, durable, with the *why*. Format: "We chose X over Y because Z."
+
+**Does NOT belong here (right home):**
+- Spec lock (e.g. "Brand recipe: indigo for auth") → `patterns.md`
+- Audit / investigation summary → `docs/features/`
+- Bug fix description → `bugs_fixed.md`
+- Recurring development rule → `patterns.md`
+- Workflow / process rule → `feedback.md`
+- Ship narrative → `session_status.md` while in flight, then drop (git has it)
+- SUPERSEDED entries → mark with `**[SUPERSEDED YYYY-MM-DD]**` in place; if no longer load-bearing, move to `archives/decisions_archive.md`
+
+**Entry template:**
+```
+## <Topic> (<YYYY-MM-DD>)
+**Context:** One line on what prompted the decision.
+**Decision:** What was chosen.
+**Why:** The rationale — usually a constraint, incident, or trade-off.
+**Alternatives weighed:** What else was considered and why rejected.
+**Implication:** What this means for future work / what patterns it locks in.
+**Related:** Links to patterns.md / docs/architecture/ / plan doc if applicable.
+```
+
+---
+
+(No entries yet. First architectural decision this project makes will be added here.)

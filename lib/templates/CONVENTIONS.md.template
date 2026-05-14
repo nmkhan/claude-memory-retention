@@ -1,0 +1,206 @@
+---
+name: Memory Conventions
+description: Ownership rules, entry templates, archival policy, and drift-detection greps for the {{PROJECT_NAME}} memory system. Keeps drift from recurring.
+type: project
+last-reviewed: {{TODAY}}
+---
+
+# Memory Conventions
+
+These rules keep the memory system tight over time. When in doubt about where something belongs, follow this file.
+
+## 1. File ownership matrix
+
+| File | Owns | Does NOT own |
+|---|---|---|
+| `MEMORY.md` | Index only — one line per file with a short hook | Content. Never write memory entries directly in MEMORY.md |
+| `CLAUDE.md` | Cross-cutting project rules, coding standards, session rituals | Per-topic reference (those live in memory files) |
+| `decisions.md` | Architectural decisions + the *why* | Operational rules (those go in `patterns.md`); bug fixes (→ `bugs_fixed.md`); procedures (→ `docs/process/`) |
+| `patterns.md` | Evergreen rules and patterns to apply consistently | Decisions (→ `decisions.md`); one-time migration notes (→ archived section); bugs (→ `bugs_fixed.md`) |
+| `feedback.md` | Corrections + preferences the user has given, about HOW to approach work | Patterns (→ `patterns.md`); procedures (→ `docs/process/`); decisions (→ `decisions.md`) |
+| `bugs_fixed.md` | Root cause + fix + lesson for significant bugs | Feature descriptions (→ `CHANGELOG.md`); general programming gotchas unrelated to this project |
+| `session_status.md` | **Forward-looking only:** branch state, working tree (uncommitted), plan queue, on hold, user-flagged gaps, runnable data | "What shipped" / "Memory updates" / "Files touched" — git has those |
+| `projectSummary.md` | ≤5-line narrative entries for current `[Unreleased]` work | Shipped features (→ `CHANGELOG.md`); session state (→ `session_status.md`) |
+| `docs/process/` | Reusable step-by-step processes | Architecture (→ `docs/architecture/`); one-time feature records (→ `docs/features/`) |
+| `docs/architecture/` | Core system-design reference material | Processes (→ `docs/process/`) |
+| `docs/features/` | Post-implementation records for individual shipped features | Live work (→ `projectSummary.md`); process guides (→ `docs/process/`) |
+| `docs/plans/` | Planning docs for work not yet built | Shipped work (→ `docs/features/`) |
+| `docs/archived/` | Superseded or fully-completed docs (historical only) | Live content |
+| `archives/` | Pruned historical entries (superseded decisions, time-based bug archives) | Live content (never) |
+
+## 2. Entry templates
+
+### decisions.md
+```markdown
+## <Topic> (<YYYY-MM-DD>)
+**Context:** ...
+**Decision:** ...
+**Why:** ...
+**Alternatives weighed:** ...
+**Implication:** ...
+**Related:** ...
+```
+
+### patterns.md
+```markdown
+## <Pattern name> (<YYYY-MM-DD>)
+**Rule:** ...
+**Why:** ...
+**How to apply:** ...
+**When NOT to apply:** ...
+**Counter-example (optional):** ...
+```
+
+### feedback.md
+```markdown
+## <YYYY-MM-DD> — <Short title>
+**Rule:** ...
+**Why:** ...
+**How to apply:** ...
+```
+
+### bugs_fixed.md
+```markdown
+## <Title> (fixed <YYYY-MM-DD>)
+**Symptom:** ...
+**Root cause:** ...
+**Fix:** ...
+**Lesson / diagnostic:** ...
+```
+
+### session_status.md (FULL FILE — replace each session-end)
+```markdown
+# Current state — as of YYYY-MM-DD
+
+## Branch + sync state
+- Branch: `<name>` at `<short-hash>` (origin: ahead/behind/clean)
+- Last shipped version: `<X.Y.Z>` (`[Unreleased]` since then)
+
+## Working tree
+- Uncommitted: <list, or "clean">
+
+## Plan queue (next 3-5, ordered)
+1. <slice> — <one line>
+
+## On hold / don't proceed autonomously
+- ...
+
+## User-flagged gaps (pinned, not blocking)
+- ...
+
+## Runnable data (operational)
+- Test creds, sim/emulator IDs, dev URLs, build commands, output paths
+```
+
+## 3. Date rule
+
+- Always use absolute `YYYY-MM-DD` format.
+- Convert relative dates when writing: "yesterday" → the actual date.
+- Today's date belongs in the frontmatter `last-reviewed` field, not sprinkled through content.
+
+## 4. Superseded / archived markers
+
+Canonical inline format: `**[SUPERSEDED YYYY-MM-DD]**` as a prefix. Add a pointer line to what replaced it.
+
+```markdown
+## API Versioning Strategy **[SUPERSEDED 2026-04-22]**
+See "V1/V2 Deprecation" below — this entry kept for audit trail only.
+```
+
+Alternate marker for one-time work: `**[ONE-TIME: <YYYY-MM-DD brief>]**` — signals this isn't an evergreen pattern.
+
+## 5. Archival rules per file
+
+| File | Rule |
+|---|---|
+| `session_status.md` | **REPLACE every session-end.** No archive file — git history IS the archive (`git show HEAD~1:.claude/memory/session_status.md` retrieves the prior handover). |
+| `projectSummary.md` | **Version-based.** ≤5-line entries for current `[Unreleased]`. When a version tags, drop entries — CHANGELOG carries them. |
+| `bugs_fixed.md` | **Time-split.** Roll entries older than ~90 days into `archives/bugs_fixed_YYYY-Q#.md`. Promote evergreen lessons to `patterns.md`. |
+| `decisions.md` | **No splits.** Mark superseded with `**[SUPERSEDED YYYY-MM-DD]**`. If truly historical, move to `archives/decisions_archive.md`. |
+| `patterns.md` / `feedback.md` | **No splits.** Mark superseded; leave in place for context. |
+
+## 6. Search-before-write (`feedback.md` and `decisions.md`)
+
+Before adding a new entry, **grep for related rules first**:
+
+```sh
+grep -n "<keyword>" .claude/memory/feedback.md
+```
+
+Then categorize and act:
+
+| Case | Action |
+|---|---|
+| **No related rule exists** | Write a new dated entry |
+| **Refines/narrows/broadens existing** | Edit existing in place; add `**Refined YYYY-MM-DD:**` line. Don't write a new dated entry. |
+| **Reinforces existing** | Edit existing; add `**Reinforced YYYY-MM-DD:**` to header. Don't write a new dated entry. |
+| **Contradicts existing** | New entry; mark old `**SUPERSEDED YYYY-MM-DD by entry below**`; mark new `**Supersedes YYYY-MM-DD entry above**`. |
+
+State the case in chat before writing — "this refines the YYYY-MM-DD entry, editing in place" — so the user can correct the call.
+
+## 7. patterns.md evergreen test
+
+Before adding to `patterns.md`, ask: **"Will I apply this rule to NEW work, repeatedly?"**
+
+- **Yes** → patterns.md
+- **No, it's a quirk that bit once with a recovery recipe** → `bugs_fixed.md`
+- **No, it's a setup/env/toolchain gotcha** → `docs/process/setup_gotchas.md`
+- **No, it's a step-by-step procedure** → `docs/process/<name>.md`
+- **No, it's a workflow rule (when/how I work)** → `feedback.md`
+- **No, it's a one-time migration** → bottom `[ONE-TIME]` archive section
+
+## 8. decisions.md vs patterns.md boundary
+
+- **Decision** = the choice + alternatives weighed (one-time, dated, has a "we chose X over Y because Z").
+- **Pattern** = the recurring how-to once the choice is made (evergreen, applied repeatedly).
+- If the new entry fits both, write the decision once and link to it from the pattern entry — don't duplicate.
+
+## 9. Drift detection (grep recipes)
+
+Periodic spot-checks to catch entries living in the wrong file:
+
+```sh
+# patterns.md entries that look like bug recovery (should be in bugs_fixed.md)
+grep -nE "^## .*(workaround|fix|gotcha|quirk|crash|broken|silently)" .claude/memory/patterns.md
+
+# patterns.md entries that look like procedures (should be in docs/process/)
+grep -nE "^## .*(procedure|how to|step.by.step|recipe|diagnose)" .claude/memory/patterns.md
+
+# decisions.md entries that look like ship narratives (should be in CHANGELOG / session_status)
+grep -nE "^## .*(shipped|verified|landed|complete|resolved)" .claude/memory/decisions.md
+
+# decisions.md SUPERSEDED entries to consider archiving
+grep -n "SUPERSEDED" .claude/memory/decisions.md
+
+# bugs_fixed.md entries that look like environment setup (should be in docs/process/)
+grep -nE "^## .*(emulator|simulator|toolchain|setup|install)" .claude/memory/bugs_fixed.md
+
+# session_status.md regression sections (should not exist — git has shipped detail)
+grep -nE "^## (What shipped|Memory updates|Files touched|Commits this session)" .claude/memory/session_status.md
+```
+
+If any grep returns hits unexpectedly, that's drift — re-classify before the next session-end.
+
+## 10. Cross-linking rule
+
+If topic X is covered in files A and B:
+- Pick ONE canonical source.
+- The other file links out instead of restating.
+- Restating loses sync; linking stays fresh.
+
+## 11. When NOT to write a memory
+
+- Git history (`git log`, `git blame`) is authoritative for who-changed-what and chronology. Don't duplicate it.
+- `CHANGELOG.md` is authoritative for what shipped. Don't restate feature bullets in memory.
+- If the fact can be derived by reading the current code, you don't need a memory entry. Memory is for things the code doesn't tell you — reasons, constraints, avoided approaches, one-time incidents.
+
+## 12. Re-bloat watcher
+
+The PostToolUse hook in `.claude/settings.json` warns when memory files cross size thresholds:
+- `session_status.md` > 200L
+- `patterns.md` > 800L
+- `decisions.md` > 600L
+- `feedback.md` > 500L
+- `bugs_fixed.md` > 1000L
+
+These are advisory, not blocking. When fired, do a re-classification pass per §9 grep recipes.

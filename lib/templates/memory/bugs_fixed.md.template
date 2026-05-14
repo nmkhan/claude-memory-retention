@@ -1,0 +1,32 @@
+---
+name: Bugs Fixed and Lessons Learned
+description: Symptom → root cause → fix → lesson/diagnostic. The lesson is what makes each entry durable; without it, the entry is journal noise.
+type: project
+last-reviewed: {{TODAY}}
+---
+
+# Bugs Fixed and Lessons Learned
+
+## What goes in this file
+
+**Belongs here:** A bug that was hit, with: symptom (what looked wrong), root cause (why it happened), fix (what changed), lesson/diagnostic (how to spot it next time).
+
+**Does NOT belong here (right home):**
+- Recurring rule extracted from a bug → `patterns.md` (the rule, not the incident)
+- Diagnostic procedure for a class of bugs → `docs/process/<name>.md`
+- Sim/emulator/toolchain gotcha → `docs/process/setup_gotchas.md`
+- Documenting expected platform behavior (no bug, just noting how X works) → don't write or → `patterns.md`
+- Planning errors / Claude misunderstanding (no product bug) → don't write at all (session noise)
+
+**Entry template:**
+```
+## <Title> (fixed <YYYY-MM-DD>)
+**Symptom:** What the user / developer sees.
+**Root cause:** The actual mechanism. Cite files + line numbers when known.
+**Fix:** What was changed. Commit hash if useful.
+**Lesson / diagnostic:** What to look for / avoid next time. (This is the durable part — the "Key" line.)
+```
+
+---
+
+(No entries yet. First non-obvious bug fixed in this project will be documented here.)

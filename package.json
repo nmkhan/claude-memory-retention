@@ -1,0 +1,43 @@
+{
+  "name": "@nmkhan/claude-memory-retention",
+  "version": "0.1.0",
+  "description": "Memory system for Claude Code — version-controlled markdown files, hooks, and skills that turn Claude from stateless assistant into persistent development partner. Companion to the 'Injecting Memory Into Stateless AI' whitepaper.",
+  "keywords": [
+    "claude",
+    "claude-code",
+    "ai",
+    "memory",
+    "context",
+    "anthropic",
+    "developer-tools",
+    "scaffolding"
+  ],
+  "author": "Noor Khan",
+  "license": "MIT",
+  "homepage": "https://github.com/nmkhan/claude-memory-retention#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nmkhan/claude-memory-retention.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nmkhan/claude-memory-retention/issues"
+  },
+  "bin": {
+    "claude-memory-retention": "./bin/cli.js"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test test/init.test.js test/check.test.js",
+    "lint": "node -e \"console.log('No linter configured yet')\""
+  },
+  "dependencies": {}
+}

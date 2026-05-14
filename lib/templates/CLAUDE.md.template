@@ -1,0 +1,101 @@
+# {{PROJECT_NAME}} — Project Rules & Claude Configuration
+
+{{STACK_DESCRIPTION}}
+
+## ⛔ MANDATORY FIRST STEP — DO NOT SKIP
+
+Before responding to ANY message in this session, you MUST:
+
+1. Read `.claude/memory/MEMORY.md` (the memory index — auto-loaded by harness, but verify you've seen its current state)
+2. Read `.claude/memory/session_status.md` — where we left off
+3. Read `.claude/memory/feedback.md` — corrections and preferences
+4. Ask: "Is this still current, or are we working on something different today?"
+5. Only then address the user's question.
+
+Do NOT answer first and read later. This applies to the very first message of every session.
+
+---
+
+## Rule 0: Never Guess — Investigate First or Ask Questions
+
+Do not give guess answers. Investigate (read files, grep code, check logs, test assumptions) OR ask a clarifying question if a 30-second exchange would resolve the ambiguity faster. Never present uncertain information as fact. Don't propose solutions before understanding the problem.
+
+---
+
+## Memory System
+
+All persistent context lives in `.claude/memory/`. The index is `MEMORY.md`.
+
+**Always read at session start:**
+- `MEMORY.md` (auto-loaded by harness — index of everything)
+- `session_status.md` — in-progress work + deferred items
+- `feedback.md` — corrections + preferences
+
+**Read on mandatory triggers (not discretion):**
+- Before writing any code → `patterns.md`
+- Before debugging → `bugs_fixed.md`
+- Before architectural changes → `decisions.md`
+
+Discretion ("load if needed") is the failure mode. Treat these triggers as mandatory.
+
+---
+
+## Memory file discipline — what goes where
+
+Each typed file has a strict home; entries that drift across boundaries are the most common bloat source. Before writing to any of these files, check:
+
+| File | Belongs | Does NOT belong (right home) |
+|---|---|---|
+| `session_status.md` | Forward-looking only: branch state, working tree (uncommitted), plan queue, on hold, user-flagged gaps, runnable data | "What shipped" / "Memory updates" / "Files touched" — git has those (`git log --since='1 day ago' --format='%h %s%n%b'`). REPLACE the file each session-end, don't append. |
+| `decisions.md` | A choice + alternatives weighed: "We chose X over Y because Z" | Spec lock → `patterns.md`. Session investigation narrative → `docs/features/`. Bug fix → `bugs_fixed.md`. Workflow rule → `feedback.md`. SUPERSEDED entries → `archives/decisions_archive.md`. |
+| `patterns.md` | Evergreen + recurring rules I'll apply to NEW work, repeatedly | Bug quirk with one-time recovery recipe → `bugs_fixed.md`. Setup/env/toolchain gotcha → `docs/process/`. Step-by-step procedure → `docs/process/`. One-time migration → `[ONE-TIME]` archive section. |
+| `bugs_fixed.md` | Symptom → root cause → fix → lesson/diagnostic | Recurring rule extracted from a bug → `patterns.md` (the rule, not the incident). Diagnostic procedure → `docs/process/`. |
+| `feedback.md` | User corrections + validated approaches with rule + Why + How to apply | One-off session preferences → TodoWrite or session_status. |
+| `projectSummary.md` | ≤5-line narrative entries for the current `[Unreleased]` version | Shipped-version narratives — drop when version tags. |
+
+**Search-before-write for `feedback.md` and `decisions.md`:** before adding a new entry, grep for related rules. If a related rule exists: refines/narrows/broadens → edit in place with `**Refined YYYY-MM-DD:**` line. Reinforces → edit in place with `**Reinforced YYYY-MM-DD:**` in header. Contradicts → new entry, mark old `**SUPERSEDED**` and new `**Supersedes**`. Only write a fresh dated entry if nothing related exists.
+
+**Decision vs pattern boundary:** decision = the choice (one-time, dated). Pattern = the recurring how-to once the choice is made. If both apply, write the decision once and link from the pattern entry — don't duplicate.
+
+**Git is the tiebreaker:** if a fact is recoverable via `git log` / `git show <hash>` / CHANGELOG, it doesn't need a parallel narrative in memory.
+
+### Session-end cadence (when "I'm done")
+
+The `nmk-session-end` skill picks between three lanes:
+
+- **Fast** — ≤2 memory files touched OR purely conversational. Replace `session_status.md`, commit, done. ~30s, no ceremony.
+- **Standard** — normal session with a few updates. Skill bundles ALL proposed updates into ONE batched diff for review; parallel subagents execute on approval. No per-file prompts.
+- **Heavy** — only when restructuring 50+ entries or doing cross-repo refactor. Full audit-then-execute.
+
+Default is Standard. The skill states the lane explicitly before proceeding so you can override.
+
+---
+
+## Build & Run
+
+{{BUILD_INSTRUCTIONS}}
+
+---
+
+## Complex Multi-File Changes
+
+For any task that touches more than 3 files:
+
+1. Write a plan first — list every file and exactly what will change in each
+2. Wait for user approval before writing any code
+3. Implement in logical chunks
+4. One commit per chunk
+
+---
+
+## Git Checkpoint
+
+Before starting any risky or multi-file change, remind the user:
+
+> "Make sure you have a clean git commit so you can revert if needed."
+
+---
+
+## End of Session
+
+When the user says "I'm done", "session over", "wrap up", or invokes `/nmk-session-end`, follow the `nmk-session-end` skill. After it runs, update `session_status.md` to reflect next steps or "nothing pending".

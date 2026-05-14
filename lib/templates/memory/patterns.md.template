@@ -1,0 +1,40 @@
+---
+name: Established Patterns and Rules
+description: Evergreen + recurring rules I'll apply to NEW work, repeatedly. Each entry has a clear *when to apply* line. One-time migration notes live at the bottom under their own marker.
+type: project
+last-reviewed: {{TODAY}}
+---
+
+# Established Patterns and Rules
+
+## What goes in this file
+
+**Belongs here:** Evergreen + recurring rules. The test: "Will I apply this rule to NEW work, repeatedly?" If yes, it's a pattern.
+
+**Does NOT belong here (right home):**
+- Bug quirk with one-time recovery recipe → `bugs_fixed.md`
+- Setup/env/toolchain gotcha → `docs/process/setup_gotchas.md`
+- Step-by-step procedure → `docs/process/<name>.md`
+- Workflow / process rule (when/how I work) → `feedback.md`
+- One-time migration → bottom `[ONE-TIME]` archive section
+- Documenting expected platform behavior (no rule extracted) → don't write at all
+
+**Entry template:**
+```
+## <Pattern name> (<YYYY-MM-DD>)
+**Rule:** One-line actionable instruction.
+**Why:** The reason (often: a past bug this prevents, a constraint, a strong preference).
+**How to apply:** When/where this kicks in. Include a code snippet if usage is non-obvious.
+**When NOT to apply:** Edge cases / exceptions.
+**Counter-example (optional):** What the wrong version looks like.
+```
+
+---
+
+(No entries yet. First reusable pattern established this project will be added here.)
+
+---
+
+## Archived: one-time migration notes
+
+(Empty. One-time techniques marked `[ONE-TIME: <YYYY-MM-DD brief>]` land here once they've completed.)

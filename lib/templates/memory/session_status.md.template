@@ -1,0 +1,45 @@
+---
+name: Session Status
+description: Forward-looking handover. REPLACE the file each session-end (do not append). Old content lives in git history (`git show HEAD~1:.claude/memory/session_status.md`).
+type: project
+last-reviewed: {{TODAY}}
+---
+
+# Current state — as of {{TODAY}}
+
+## Branch + sync state
+
+- Branch: `<name>` at `<short-hash>` (origin: ahead/behind/clean)
+- Last shipped version: `<X.Y.Z>` (`[Unreleased]` since then)
+- Concurrent dev: <name on branch X / clear>
+
+## Working tree
+
+- Uncommitted: clean
+- Reason not committed: n/a
+
+## Plan queue (next 3-5, ordered)
+
+(Empty — first session not yet run. Replace with the actual plan queue at the next session-end.)
+
+## On hold / don't proceed autonomously
+
+- (None yet)
+
+## User-flagged gaps (pinned, not blocking)
+
+- (None yet)
+
+## Runnable data (operational)
+
+- **Test credentials:** <list, with role context — refresh every session>
+- **Simulator / device IDs:** <UUID + model + OS version>
+- **Hosts/DNS setup:** <`/etc/hosts` entries or equivalent>
+- **Dev URLs:** <project URLs>
+- **Build commands:** <exact strings — dev, build, type-check, native sync, run-on-device>
+- **Output paths:** <where the last release artifact landed>
+- **Network quirks:** <anything that bites otherwise>
+
+## Cross-repo paired-commit pointers
+
+- (None yet — populate when this project pairs with a sibling repo's contract docs)
