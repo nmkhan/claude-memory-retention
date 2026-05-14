@@ -6,10 +6,10 @@ const path = require('path');
 const VERSION = require('../package.json').version;
 
 const HELP = `
-@nmkhan/claude-memory-retention — scaffold + verify a memory system for Claude Code
+claude-memory-retention — scaffold + verify a memory system for Claude Code
 
 Usage:
-  npx @nmkhan/claude-memory-retention <command>
+  npx github:nmkhan/claude-memory-retention <command>
 
 Commands:
   init       Scaffold the memory system in the current project

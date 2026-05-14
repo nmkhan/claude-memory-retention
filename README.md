@@ -1,6 +1,6 @@
-# @nmkhan/claude-memory-retention
+# claude-memory-retention
 
-A memory system for [Claude Code](https://claude.com/claude-code) that turns it from a stateless assistant into a persistent development partner. Version-controlled markdown files, hooks, and a session-end skill — installed in 30 seconds.
+A memory system for [Claude Code](https://claude.com/claude-code) that turns it from a stateless assistant into a persistent development partner. Version-controlled markdown files, hooks, and a session-end skill — installed in 30 seconds via a single `npx` command.
 
 Companion tool to the **"Injecting Memory Into Stateless AI"** whitepaper.
 
@@ -8,7 +8,7 @@ Companion tool to the **"Injecting Memory Into Stateless AI"** whitepaper.
 
 ## What it does
 
-`npx @nmkhan/claude-memory-retention init` scaffolds the entire memory system in your project:
+`npx github:nmkhan/claude-memory-retention init` scaffolds the entire memory system in your project:
 
 - **Typed memory files** with strict "Belongs / Does NOT belong" frontmatter (`decisions.md`, `patterns.md`, `bugs_fixed.md`, `feedback.md`, `session_status.md`, `projectSummary.md`) — drift gets caught at write time, not at audit time
 - **`CLAUDE.md`** with project rules, mandatory-read triggers, and memory file discipline
@@ -18,7 +18,7 @@ Companion tool to the **"Injecting Memory Into Stateless AI"** whitepaper.
 - **`docs/` taxonomy** (architecture / process / features / plans / archived) ready to populate
 - **Stack-aware CLAUDE.md** — auto-detects Node, PHP, Python, Rust, Go, Ruby, Java/Kotlin, Flutter, Swift, .NET, plus framework-level signals (React, Next.js, Laravel, WordPress, Django, FastAPI, Capacitor, Ionic, etc.)
 
-`npx @nmkhan/claude-memory-retention check` verifies installation health — hooks present, frontmatter strict, files exist, no drift signals.
+`npx github:nmkhan/claude-memory-retention check` verifies installation health — hooks present, frontmatter strict, files exist, no drift signals.
 
 ---
 
@@ -26,10 +26,10 @@ Companion tool to the **"Injecting Memory Into Stateless AI"** whitepaper.
 
 ```sh
 # In your project root:
-npx @nmkhan/claude-memory-retention init
+npx github:nmkhan/claude-memory-retention init
 
 # Verify health anytime:
-npx @nmkhan/claude-memory-retention check
+npx github:nmkhan/claude-memory-retention check
 ```
 
 That's it. Open Claude Code in your project — the SessionStart hook fires, prompts you to read the memory index, and you're working with persistent context immediately.
@@ -49,10 +49,10 @@ The full design rationale is in the **"Injecting Memory Into Stateless AI"** whi
 ## Commands
 
 ```
-npx @nmkhan/claude-memory-retention init       Scaffold the memory system in the current project
-npx @nmkhan/claude-memory-retention check      Verify installation health
-npx @nmkhan/claude-memory-retention help       Show usage
-npx @nmkhan/claude-memory-retention version    Print version
+npx github:nmkhan/claude-memory-retention init       Scaffold the memory system in the current project
+npx github:nmkhan/claude-memory-retention check      Verify installation health
+npx github:nmkhan/claude-memory-retention help       Show usage
+npx github:nmkhan/claude-memory-retention version    Print version
 ```
 
 `init` is interactive — it confirms before overwriting any file you've already customized.
